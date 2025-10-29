@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles/index.css">
+</head>
+<body>
+  <div class="form">
+    <form action="/create" method="post">
+      <input name="title" id="title" class="title" placeholder="Title goes here.." />
+      <textarea name="text" id="text" class="text" placeholder="Write your task details here..."></textarea>
+      <input class="button" type="submit" value="Create Task" />
+    </form>
+  </div>
+  <% if(files.length == 0) { %>
+    <div class="no-tasks">
+      <h3>No tasks yet.</h3>
+    </div>
+  <% } else {%>
+    <div class="tasks">
+    <%files.forEach(function(val) { %>
+        <div class="task-card">
+          <h2><%= val %></h2>
+          <div class="links">
+            <a class="readMore" href="/read/<%= val %>">Read More.</a>
+            <a class="edit" href="/edit/<%= val %>">Edit</a>
+          </div>
+        </div>
+    <%});%>
+    </div>
+  <% } %>
+
+  <script>
+    // Auto-expand textarea
+    const textareas = document.querySelectorAll('.text');
+    textareas.forEach(textarea => {
+      textarea.addEventListener('input', () => {
+        textarea.style.height = 'auto';
+        textarea.style.height = textarea.scrollHeight + 'px';
+      });
+    });
+  </script>
+
+</body>
+</html>
