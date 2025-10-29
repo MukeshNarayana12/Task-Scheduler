@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="/styles/index.css">
+  <title>Rename File</title>
 </head>
 <body>
   <div class="form">
-    <form action="/update/<%= newName%>" method="post">
-      <input name="title" id="title" class="title" value="<%= filename %>"/>
-      <input name="title" id="title" class="title" name="newName" placeholder="Enter new filename here..."/>
+    <form action="/update/<%= filename %>" method="post">
+      <input name="oldTitle" class="title" value="<%= filename %>" readonly />
+      <input name="newTitle" class="title" placeholder="Enter new filename here..." required />
+      <button type="submit" class="button" style="margin-top:20px;">Rename File</button>
       <a href="/" class="button" style="text-align:center; display:block; margin-top:20px;">Back to Tasks</a>
     </form>
   </div>

@@ -43,6 +43,18 @@ app.get('/edit/:filename', function(req, res) {
     res.render('edit', {filename : req.params.filename});
 });
 
-console.log("Version 3");
+app.post('/update/:oldFileName', function(req, res) {
+    const oldFileName = req.params.oldFileName;
+    const newFileName = req.body.newTitle.trim();
+
+    fs.rename(`./files/${oldFileName}`, `./files/${newFileName}`, function(err) {
+        if(err) {
+            console.log(err.message);
+            return res.status(404).send("There was some error!");
+        }
+
+        res.redirect("/");
+    })
+})
 
 app.listen(port);

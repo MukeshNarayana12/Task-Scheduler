@@ -1,15 +1,23 @@
 {
-  "name": "express-practice(3rd)",
+  "name": "express_practice",
   "version": "1.0.0",
   "description": "",
+  "keywords": [],
+  "homepage": "https://github.com/MukeshNarayana12/Task-Scheduler#readme",
+  "bugs": {
+    "url": "https://github.com/MukeshNarayana12/Task-Scheduler/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MukeshNarayana12/Task-Scheduler.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "ejs": "^3.1.10",
     "express": "^5.1.0"
