@@ -43,6 +43,6 @@ app.get('/edit/:filename', function(req, res) {
     res.render('edit', {filename : req.params.filename});
 });
 
-console.log("Version 2");
+console.log("Version 3");
 
 app.listen(port);
