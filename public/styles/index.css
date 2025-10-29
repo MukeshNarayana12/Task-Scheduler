@@ -1,0 +1,142 @@
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(32, 31, 31, 0.95);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+  margin: 0;
+  padding: 20px;
+}
+
+/* ===== Form Section ===== */
+.form {
+  background-color: rgba(50, 50, 50, 0.85);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 600px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.title {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  background-color: rgba(45, 45, 45, 0.9);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.text {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  background-color: rgba(45, 45, 45, 0.9);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 16px;
+  resize: none; /* disable manual resize */
+  overflow: hidden; /* prevent scrollbars */
+}
+
+.button {
+  display: block;
+  width: 100%;
+  background-color: rgb(31, 31, 255);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.button:hover {
+  background-color: rgb(0, 0, 200);
+  transform: scale(1.02);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+/* ===== Tasks Section ===== */
+.tasks {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start; /* align cards to left */
+  width: 100%;
+  max-width: 1000px;
+  margin-top: 10px;  
+  gap: 20px; /* space between cards */
+  padding: 10px;
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+
+.task-card {
+  color: white;
+  background-color: rgba(50, 50, 50, 0.85);
+  border-radius: 10px;
+  padding: 15px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  width: 300px; /* fixed card width */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.task-card h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.task-card a {
+  color: rgb(120, 150, 255);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.task-card a:hover {
+  text-decoration: underline;
+}
+
+/* ===== No Tasks Message ===== */
+.no-tasks {
+  width: 100%;
+  max-width: 600px;
+  margin-top: -20px; /* slight pull-up to align nicely under form */
+  margin-bottom: 30px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+  padding-left: 10px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 700px) {
+  .tasks {
+    justify-content: center; /* center cards on small screens */
+  }
+  .task-card {
+    width: 100%; /* stack vertically */
+  }
+}
